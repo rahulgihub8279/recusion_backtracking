@@ -11,18 +11,18 @@ void permute(string &s, int start, vector<string> &ans)
     set<char> st;
     for (int i = start; i < s.length(); i++)
     {
-        if (!st.count(s[i]))
+        if (!st.count(s[i])) //* controlled recursion
         {
             st.insert(s[i]);
             swap(s[start], s[i]);
             permute(s, start + 1, ans);
-            swap(s[start], s[i]);
+            swap(s[start], s[i]); //* backtrack + pass by reference
         }
     }
 }
 int main()
 {
-    string str = "abc";
+    string str = "abcdefg";
     vector<string> ans;
     permute(str, 0, ans);
     for (auto ch : ans)
