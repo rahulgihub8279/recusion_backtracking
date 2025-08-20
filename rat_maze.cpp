@@ -34,9 +34,7 @@ public:
         string path = "";
         int n = maze.size();
         if (maze[0][0] == 1)
-        {
             solve(0, 0, n, maze, ans, path, choices);
-        }
         sort(ans.begin(), ans.end());
         return ans;
     }
