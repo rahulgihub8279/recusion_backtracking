@@ -14,8 +14,9 @@ public:
         }
     }
     vector<string> letterCombinations(string digits) {
-        if (digits.length() == 0)
+        if (digits.length() == 0) 
             return ans;
+        
         unordered_map<char, string> keypad;
         keypad['2'] = "abc";
         keypad['3'] = "def";
