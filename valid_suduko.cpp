@@ -16,15 +16,14 @@ public:
     bool solve(int r, int c,vector<vector<char>>&grid){
         if(r==9) return true;
         if(c==9) return solve(r+1,0,grid);
-        if(grid[r][c]!='.'){
+        if(grid[r][c]!='.')
             return solve(r,c+1,grid);
-        }
         else{
             for(int i=1; i<=9; i++){
                 if(check(r,c,i+'0',grid)){
                     grid[r][c]=i+'0';
                     if(solve(r,c+1,grid)) return true;
-                    grid[r][c]='.';
+                    grid[r][c]='.'; 
                 }
             }
         }

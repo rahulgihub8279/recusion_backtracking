@@ -1,8 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-//* with duplicate chars
-void permute(string ip, string op, vector<string> &ans){
+//* unique chars
+void permute1(string ip, string op, vector<string> &ans){
     if (ip.length() == 0){
         ans.push_back(op);
         return;
@@ -13,11 +13,11 @@ void permute(string ip, string op, vector<string> &ans){
             st.insert(ip[i]);
             string newip = ip.substr(0, i) + ip.substr(i + 1);
             string newop = op + ip[i];
-            permute(newip, newop, ans);
+            permute1(newip, newop, ans);
         }
     }
 }
-//* unique chars
+//* with duplicate chars
 void permute(string ip, string op, vector<string> &ans){
     if (ip.length() == 0){
         ans.push_back(op);
@@ -31,11 +31,15 @@ void permute(string ip, string op, vector<string> &ans){
 }
  
 int main(){
+    
     string str = "abc";
     string op = "";
     vector<string> ans;
 
-    permute(str, op, ans);     
+    permute1(str, op, ans);  
+
+    for(auto it: ans)
+        cout<<it<<" ";
 
     return 0;
 }
